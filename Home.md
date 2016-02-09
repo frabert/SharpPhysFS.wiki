@@ -39,12 +39,13 @@ On OSX it is called `libphysfs.dylib` and I have no idea how it should work :smi
 
 ### Step 3: Using SharpPhysFS
 Now you can create your app: add a reference to the library and you can start.
-The first method you will need to call is `PhysFS.InitializeCallbacks()`: this will try to load PhysFS and throw a `PhysFSLibNotFound` exception if the process fails.
-From now on, it works pretty much like plain PhysFS: call `Init()`, do your things, call `Deinit()` when you're done. Easy!
+The first thing you've got to do is create a PhysFS object: this will try to load PhysFS and throw a `PhysFSLibNotFound` exception if the process fails.
+From now on, it works pretty much like plain PhysFS, note however that `Init()` and `Deinit()` are called automatically on object creation and disposal. Use the `using` pattern for added security against leaks. Easy!
 
 Open files using `PhysFSStream`:
 ```csharp
-using(var stream = new PhysFSStream(path, OpenMode.Read))
+using(var pfs = new PhysFS(""))
+using(var stream = pfs.OpenRead("/helloworld.txt")
 {
   var reader = new StreamReader(stream);
   var contents = reader.ReadToEnd();
