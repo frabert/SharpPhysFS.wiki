@@ -45,7 +45,7 @@ From now on, it works pretty much like plain PhysFS, note however that `Init()` 
 Open files using `PhysFSStream`:
 ```csharp
 using(var pfs = new PhysFS(""))
-using(var stream = pfs.OpenRead("/helloworld.txt")
+using(var stream = pfs.OpenRead("/helloworld.txt"))
 {
   var reader = new StreamReader(stream);
   var contents = reader.ReadToEnd();
